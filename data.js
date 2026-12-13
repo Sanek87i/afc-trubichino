@@ -2041,7 +2041,7 @@ window.AFC_DATA = {
       "name": "Ильин Иван",
       "position": "Защитник",
       "birthdate": "03.07.2008",
-      "photo": "ilin.png"
+      "photo": "assets/players/vn-26-27/ilin.png"
     },
     {
       "number": 88,
@@ -2173,13 +2173,13 @@ window.AFC_DATA = {
           "count": 1
         }
       ],
-           "ownGoals": 0,
+      "ownGoals": 0,
       "note": "Победа АФК «Трубичино»"
     },
     {
       "id": "vn-26-27-02",
       "season": "vn-26-27",
-      "round": "2 тур",
+      "round": "3 тур",
       "date": "21 ноября",
       "year": 2026,
       "time": "21:00",
@@ -2286,7 +2286,7 @@ window.AFC_DATA = {
     {
       "id": "vn-26-27-03",
       "season": "vn-26-27",
-      "round": "3 тур",
+      "round": "4 тур",
       "date": "5 декабря",
       "year": 2026,
       "time": "19:00",
@@ -2339,7 +2339,7 @@ window.AFC_DATA = {
     {
       "id": "vn-26-27-04",
       "season": "vn-26-27",
-      "round": "4 тур",
+      "round": "5 тур",
       "date": "12 декабря",
       "year": 2026,
       "time": "20:00",
@@ -2363,13 +2363,9 @@ window.AFC_DATA = {
         "Малышев Сергей",
         "Алексеев Максим",
         "Смирнов Владислав",
-       
         "Артемьев Виктор"
-      ],
-      "rosterRoles": {
-        "Вихляев Евгений": "В",
-        "Смирнов Александр": "К"
-      },
+],
+      "rosterRoles": {"Вихляев Евгений": "В", "Смирнов Александр": "К"},
       "goals": [
         {
           "player": "Романовский Никита",
@@ -2386,11 +2382,11 @@ window.AFC_DATA = {
           "count": 2
         }
       ],
-         "ownGoals": 0,
+      "ownGoals": 0,
       "note": "Победа АФК «Трубичино»"
     }
   ]
-};
+};;
 
 // --- Данные турнирных таблиц и сеток ---
 window.AFC_TOURNAMENTS = {
