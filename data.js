@@ -2041,7 +2041,7 @@ window.AFC_DATA = {
       "name": "Ильин Иван",
       "position": "Защитник",
       "birthdate": "03.07.2008",
-      "photo": "assets/players/vn-26-27/ilin.png"
+      "photo": "ilin.png"
     },
     {
       "number": 88,
