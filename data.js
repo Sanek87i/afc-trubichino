@@ -2041,7 +2041,7 @@ window.AFC_DATA = {
       "name": "Ильин Иван",
       "position": "Защитник",
       "birthdate": "03.07.2008",
-      "photo": "ilin.png"
+      "photo": "assets/players/vn-26-27/ilin.png"
     },
     {
       "number": 88,
@@ -2179,7 +2179,7 @@ window.AFC_DATA = {
     {
       "id": "vn-26-27-02",
       "season": "vn-26-27",
-      "round": "3 тур",
+      "round": "2 тур",
       "date": "21 ноября",
       "year": 2026,
       "time": "21:00",
@@ -2286,7 +2286,7 @@ window.AFC_DATA = {
     {
       "id": "vn-26-27-03",
       "season": "vn-26-27",
-      "round": "4 тур",
+      "round": "3 тур",
       "date": "5 декабря",
       "year": 2026,
       "time": "19:00",
@@ -2339,7 +2339,7 @@ window.AFC_DATA = {
     {
       "id": "vn-26-27-04",
       "season": "vn-26-27",
-      "round": "5 тур",
+      "round": "4 тур",
       "date": "12 декабря",
       "year": 2026,
       "time": "20:00",
@@ -2384,9 +2384,22 @@ window.AFC_DATA = {
       ],
       "ownGoals": 0,
       "note": "Победа АФК «Трубичино»"
+    },
+    {
+      "id": "vn-26-27-05",
+      "season": "vn-26-27",
+      "round": "5 тур",
+      "date": "9 января",
+      "year": 2027,
+      "time": "21:00",
+      "home": "МФК Проектстрой",
+      "away": "АФК «Трубичино»",
+      "upcoming": true,
+      "stadiumName": "ФСК «Вересова»",
+      "stadiumImage": "assets/stadiums/veresova.webp"
     }
   ]
-};
+};;
 
 // --- Данные турнирных таблиц и сеток ---
 window.AFC_TOURNAMENTS = {
@@ -3171,7 +3184,7 @@ window.AFC_TOURNAMENTS = {
 };
 
 
-// Турнирная таблица Чемпионата ВН 2026/27 (результаты всех команд по 5-й тур).
+// Турнирная таблица Чемпионата ВН 2026/27 (после четырёх сыгранных туров).
 window.AFC_TOURNAMENTS["vn-26-27"] = {
   standings: [{
     title: "ЧЕМПИОНАТ ВН 26–27 · ОБЩАЯ ТАБЛИЦА",
