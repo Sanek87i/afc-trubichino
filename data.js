@@ -2392,7 +2392,6 @@ window.AFC_DATA = {
       "ownGoals": 0,
       "note": "Победа АФК «Трубичино»"
     },
-    {
 
 // --- Данные турнирных таблиц и сеток ---
 window.AFC_TOURNAMENTS = {
