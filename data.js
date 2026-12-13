@@ -2175,7 +2175,6 @@ window.AFC_DATA = {
       ],
        "ownGoals": 0,
         "note": "Победа АФК «Трубичино»"
-    },
     {
       "id": "vn-26-27-02",
       "season": "vn-26-27",
