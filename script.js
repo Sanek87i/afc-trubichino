@@ -158,31 +158,32 @@ function renderRoster(season){
   html+="</div></section>"});
  target.innerHTML=html;
 }
+
 function playerPhotoCandidates(name,season=null,profile=false){
  const legacy=LEGACY_PLAYER_PHOTOS[name];
  const vn=(DATA.vnRoster||[]).find(p=>p.name===name);
  const candidates=[];
  const add=path=>{if(path&&!candidates.includes(path))candidates.push(path)};
- const historicalFile=legacy||(vn&&vn.photo)||null;
+ const vnFile=vn&&vn.photo?String(vn.photo).split("/").pop():null;
+ const historicalFile=legacy||vnFile||null;
+
  if(profile){
-  // В профиле приоритет у самого нового фото ВН 26–27.
-  if(vn&&vn.photo)add(`assets/players/vn-26-27/${vn.photo}`);
+  if(vnFile)add(`assets/players/vn-26-27/${vnFile}`);
   if(historicalFile)add(`assets/players/historical/${historicalFile}`);
   if(legacy)add(`assets/players/${legacy}`);
-  if(vn&&vn.photo)add(`assets/players/${vn.photo}`);
+  if(vnFile)add(`assets/players/${vnFile}`);
  }else if(season==="vn-26-27"){
-  // Для ВН 26–27 отдельное фото; историческое используется как запасное.
-  if(vn&&vn.photo)add(`assets/players/vn-26-27/${vn.photo}`);
+  if(vnFile)add(`assets/players/vn-26-27/${vnFile}`);
   if(historicalFile)add(`assets/players/historical/${historicalFile}`);
   if(legacy)add(`assets/players/${legacy}`);
  }else{
-  // Одно историческое фото используется во всех сезонах до ВН 26–27.
   if(historicalFile)add(`assets/players/historical/${historicalFile}`);
   if(legacy)add(`assets/players/${legacy}`);
-  if(vn&&vn.photo)add(`assets/players/vn-26-27/${vn.photo}`);
+  if(vnFile)add(`assets/players/vn-26-27/${vnFile}`);
  }
  return candidates;
 }
+
 function getPlayerPhoto(name,season=null){return playerPhotoCandidates(name,season)[0]||null}
 function playerPhotoFallback(img){
  try{
