@@ -2390,25 +2390,6 @@ window.AFC_DATA = {
       "note": "Победа АФК «Трубичино»"
     },
     {
-    
-    {
-      "id": "vn-26-27-05",
-      "season": "vn-26-27",
-      "round": "5 тур",
-      "date": "9 января",
-      "year": 2027,
-      "time": "21:00",
-      "home": "МФК Проектстрой",
-      "away": "АФК «Трубичино»",
-      "score": "VS",
-      "stadiumName": "ФСК «Вересова»",
-      "stadiumImage": "assets/stadiums/veresova.webp",
-      "status": "next",
-      "roster": []
-    }
-  ]
-};
-
 
 // --- Данные турнирных таблиц и сеток ---
 window.AFC_TOURNAMENTS = {
