@@ -125,7 +125,7 @@ console.log("Данные игроков:", players);
    const playerStats=statsFor(p.name,"vn-26-27");
    html+=`<a class="vn-player-card vn-player-card-link" href="player.html?name=${slug(p.name)}&season=vn-26-27"><div class="vn-player-visual">
     <div class="vn-player-silhouette" aria-hidden="true"><svg viewBox="0 0 180 220" role="presentation"><circle cx="90" cy="49" r="31"/><path d="M35 210c2-50 17-83 40-94 5-3 10-5 15-5s10 2 15 5c23 11 38 44 40 94z"/></svg></div>
-    <img class="vn-player-photo" src="assets/players/vn-26-27/${esc(String(p.photo).split('/').pop())}" alt="${esc(p.name)}" loading="eager">
+   <img class="vn-player-photo" src="${esc(playerPhotoCandidates(p.name,'vn-26-27')[0]||'assets/players/vn-26-27/'+String(p.photo||'').split('/').pop())}" alt="${esc(p.name)}" loading="eager" onerror="this.hidden=true">
     <span class="vn-player-number">${p.number??"—"}</span>${p.captain?'<span class="vn-captain-tag">КАПИТАН</span>':''}
    </div><div class="vn-player-info"><span class="vn-player-position">${esc(p.position)}</span><h5>${esc(p.name)}</h5>
     <div class="vn-player-birth"><span>ДАТА РОЖДЕНИЯ</span><b>${esc(p.birthdate)}</b></div>
