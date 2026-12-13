@@ -740,7 +740,7 @@ html,body{max-width:100%;overflow-x:hidden}.archive-match-card .opponent-crest i
 .vn-player-photo{
   position:relative;
   z-index:1;
-  display:none;
+  display:block;
   width:100%;
   height:100%;
   object-fit:contain;
@@ -752,7 +752,6 @@ html,body{max-width:100%;overflow-x:hidden}.archive-match-card .opponent-crest i
 .vn-player-photo.is-loaded{
   display:block;
 }
-.vn-player-photo.is-loaded{display:block}
 .vn-player-silhouette{position:absolute;z-index:1;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:14px 12px 0}
 .vn-player-silhouette[hidden]{display:none!important}
 .vn-player-silhouette svg{display:block;width:min(82%,230px);height:90%;fill:#737a76;opacity:.8}
