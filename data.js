@@ -2179,7 +2179,7 @@ window.AFC_DATA = {
     {
       "id": "vn-26-27-02",
       "season": "vn-26-27",
-      "round": "3 тур",
+      "round": "2 тур",
       "date": "21 ноября",
       "year": 2026,
       "time": "21:00",
@@ -2286,7 +2286,7 @@ window.AFC_DATA = {
     {
       "id": "vn-26-27-03",
       "season": "vn-26-27",
-      "round": "4 тур",
+      "round": "3 тур",
       "date": "5 декабря",
       "year": 2026,
       "time": "19:00",
@@ -2339,7 +2339,7 @@ window.AFC_DATA = {
     {
       "id": "vn-26-27-04",
       "season": "vn-26-27",
-      "round": "5 тур",
+      "round": "4 тур",
       "date": "12 декабря",
       "year": 2026,
       "time": "20:00",
@@ -2364,6 +2364,21 @@ window.AFC_DATA = {
         "Алексеев Максим",
         "Смирнов Владислав",
         "Артемьев Виктор"
+        {
+  "id": "vn-26-27-05",
+  "season": "vn-26-27",
+  "round": "5 тур",
+  "date": "9 января",
+  "year": 2027,
+  "time": "21:00",
+  "home": "МФК Проектстрой",
+  "away": "АФК «Трубичино»",
+  "score": "VS",
+  "stadiumName": "ФСК «Вересова»",
+  "stadiumImage": "assets/stadiums/veresova.webp",
+  "status": "next"
+  "roster": []
+}
 ],
       "rosterRoles": {"Вихляев Евгений": "В", "Смирнов Александр": "К"},
       "goals": [
