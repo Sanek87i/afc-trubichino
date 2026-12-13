@@ -125,7 +125,7 @@ console.log("Данные игроков:", players);
    const playerStats=statsFor(p.name,"vn-26-27");
    html+=`<a class="vn-player-card vn-player-card-link" href="player.html?name=${slug(p.name)}&season=vn-26-27"><div class="vn-player-visual">
     <div class="vn-player-silhouette" aria-hidden="true"><svg viewBox="0 0 180 220" role="presentation"><circle cx="90" cy="49" r="31"/><path d="M35 210c2-50 17-83 40-94 5-3 10-5 15-5s10 2 15 5c23 11 38 44 40 94z"/></svg></div>
-   <img class="vn-player-photo" src="${esc(playerPhotoCandidates(p.name,'vn-26-27')[0]||'assets/players/vn-26-27/'+String(p.photo||'').split('/').pop())}" alt="${esc(p.name)}" loading="eager" onerror="this.hidden=true">
+    <img class="vn-player-photo" src="./${esc(vnPhotoPath(p.photo)||"assets/players/vn-26-27/")}" alt="${esc(p.name)}" loading="eager">
     <span class="vn-player-number">${p.number??"—"}</span>${p.captain?'<span class="vn-captain-tag">КАПИТАН</span>':''}
    </div><div class="vn-player-info"><span class="vn-player-position">${esc(p.position)}</span><h5>${esc(p.name)}</h5>
     <div class="vn-player-birth"><span>ДАТА РОЖДЕНИЯ</span><b>${esc(p.birthdate)}</b></div>
@@ -158,32 +158,37 @@ function renderRoster(season){
   html+="</div></section>"});
  target.innerHTML=html;
 }
-
+function vnPhotoPath(photo){
+ if(!photo)return null;
+ const path=String(photo).replace(/^\.\//,"");
+ // В данных допускается как короткое имя файла (ilin.png),
+ // так и уже готовый путь (assets/players/vn-26-27/ilin.png).
+ return path.startsWith("assets/")?path:`assets/players/vn-26-27/${path}`;
+}
 function playerPhotoCandidates(name,season=null,profile=false){
  const legacy=LEGACY_PLAYER_PHOTOS[name];
  const vn=(DATA.vnRoster||[]).find(p=>p.name===name);
  const candidates=[];
  const add=path=>{if(path&&!candidates.includes(path))candidates.push(path)};
- const vnFile=vn&&vn.photo?String(vn.photo).split("/").pop():null;
- const historicalFile=legacy||vnFile||null;
-
+ const currentVnPhoto=vnPhotoPath(vn&&vn.photo);
  if(profile){
-  if(vnFile)add(`assets/players/vn-26-27/${vnFile}`);
-  if(historicalFile)add(`assets/players/historical/${historicalFile}`);
+  // В профиле приоритет у самого нового фото ВН 26–27.
+  add(currentVnPhoto);
+  if(legacy)add(`assets/players/historical/${legacy}`);
   if(legacy)add(`assets/players/${legacy}`);
-  if(vnFile)add(`assets/players/${vnFile}`);
  }else if(season==="vn-26-27"){
-  if(vnFile)add(`assets/players/vn-26-27/${vnFile}`);
-  if(historicalFile)add(`assets/players/historical/${historicalFile}`);
+  // Для ВН 26–27 отдельное фото; историческое используется как запасное.
+  add(currentVnPhoto);
+  if(legacy)add(`assets/players/historical/${legacy}`);
   if(legacy)add(`assets/players/${legacy}`);
  }else{
-  if(historicalFile)add(`assets/players/historical/${historicalFile}`);
+  // Одно историческое фото используется во всех сезонах до ВН 26–27.
+  if(legacy)add(`assets/players/historical/${legacy}`);
   if(legacy)add(`assets/players/${legacy}`);
-  if(vnFile)add(`assets/players/vn-26-27/${vnFile}`);
+  add(currentVnPhoto);
  }
  return candidates;
 }
-
 function getPlayerPhoto(name,season=null){return playerPhotoCandidates(name,season)[0]||null}
 function playerPhotoFallback(img){
  try{
@@ -305,7 +310,21 @@ function renderBracket(season){
 }
 function renderMatches(season){
  const target=document.getElementById("seasonContent");if(!target)return;
- if(season==="vn-26-27"){const futsal=DATA.vnMatches||[];const matchCards=futsal.length?`<div class="match-grid archive-match-grid">${futsal.map(m=>{const [h,a]=m.score.split(":");const clubHome=m.home.includes("Трубичино"),win=clubHome?+h>+a:+a>+h,draw=+h===+a;return `<a class="match-card archive-match-card" href="${matchHref(m)}"><div class="match-meta"><span>ЧЕМПИОНАТ ВН 26-27 · ${esc(m.round||"")}</span><span>${esc(m.date||"")}${m.year?", "+m.year:""} · ${esc(m.time||"")}</span></div><div class="score-row"><div class="team-side">${teamBadge(m.home)}<strong>${esc(m.home)}</strong></div><div class="score-wrap"><div class="score"><b>${esc(h)}</b><i>:</i><b>${esc(a)}</b></div></div><div class="team-side opponent">${teamBadge(m.away)}<strong>${esc(m.away)}</strong></div></div><div class="match-footer"><span class="${draw?"draw-dot":win?"win-dot":"loss-dot"}"></span>${draw?"НИЧЬЯ":win?"ПОБЕДА АФК «ТРУБИЧИНО»":"ПОРАЖЕНИЕ"} <span class="match-number">${esc(m.time||"")}</span></div></a>`}).join("")}</div>`:'<div class="season-archive-empty"><h3>Чемпионат ВН 26-27</h3><p>Результаты матчей пока не добавлены.</p></div>';target.innerHTML=`<div class="tournament-tabs" role="tablist" aria-label="Разделы сезона"><button type="button" class="tournament-tab active" role="tab" aria-selected="true" data-tournament-tab="matches">Матчи</button><button type="button" class="tournament-tab" role="tab" aria-selected="false" data-tournament-tab="table">Таблица</button></div><div class="tournament-panel" role="tabpanel" data-tournament-panel="matches">${matchCards}</div><div class="tournament-panel" role="tabpanel" data-tournament-panel="table" hidden>${renderStandings(season)}</div>`;const tabs=[...target.querySelectorAll('[data-tournament-tab]')],panels=[...target.querySelectorAll('[data-tournament-panel]')];tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active))});panels.forEach(panel=>panel.hidden=panel.dataset.tournamentPanel!==tab.dataset.tournamentTab)}));return}
+ if(season==="vn-26-27"){
+  const futsal=DATA.vnMatches||[];
+  const matchCards=futsal.length?`<div class="match-grid archive-match-grid">${futsal.map(m=>{
+   if(m.upcoming){
+    return `<a class="match-card archive-match-card upcoming-match-card" href="${matchHref(m)}"><div class="match-meta"><span>ЧЕМПИОНАТ ВН 26-27 · ${esc(m.round||"")}</span><span>${esc(m.date||"")}${m.year?", "+m.year:""} · ${esc(m.time||"")}</span></div><div class="score-row"><div class="team-side">${teamBadge(m.home)}<strong>${esc(m.home)}</strong></div><div class="score-wrap"><div class="score"><b>VS</b></div><small class="shootout-score">ПРЕДСТОЯЩИЙ МАТЧ</small></div><div class="team-side opponent">${teamBadge(m.away)}<strong>${esc(m.away)}</strong></div></div><div class="match-footer"><span class="draw-dot"></span>СЛЕДУЮЩИЙ МАТЧ <span class="match-number">${esc(m.time||"")}</span></div></a>`;
+   }
+   const [h,a]=m.score.split(":");
+   const clubHome=m.home.includes("Трубичино"),win=clubHome?+h>+a:+a>+h,draw=+h===+a;
+   return `<a class="match-card archive-match-card" href="${matchHref(m)}"><div class="match-meta"><span>ЧЕМПИОНАТ ВН 26-27 · ${esc(m.round||"")}</span><span>${esc(m.date||"")}${m.year?", "+m.year:""} · ${esc(m.time||"")}</span></div><div class="score-row"><div class="team-side">${teamBadge(m.home)}<strong>${esc(m.home)}</strong></div><div class="score-wrap"><div class="score"><b>${esc(h)}</b><i>:</i><b>${esc(a)}</b></div></div><div class="team-side opponent">${teamBadge(m.away)}<strong>${esc(m.away)}</strong></div></div><div class="match-footer"><span class="${draw?"draw-dot":win?"win-dot":"loss-dot"}"></span>${draw?"НИЧЬЯ":win?"ПОБЕДА АФК «ТРУБИЧИНО»":"ПОРАЖЕНИЕ"} <span class="match-number">${esc(m.time||"")}</span></div></a>`;
+  }).join("")}</div>`:'<div class="season-archive-empty"><h3>Чемпионат ВН 26-27</h3><p>Результаты матчей пока не добавлены.</p></div>';
+  target.innerHTML=`<div class="tournament-tabs" role="tablist" aria-label="Разделы сезона"><button type="button" class="tournament-tab active" role="tab" aria-selected="true" data-tournament-tab="matches">Матчи</button><button type="button" class="tournament-tab" role="tab" aria-selected="false" data-tournament-tab="table">Таблица</button></div><div class="tournament-panel" role="tabpanel" data-tournament-panel="matches">${matchCards}</div><div class="tournament-panel" role="tabpanel" data-tournament-panel="table" hidden>${renderStandings(season)}</div>`;
+  const tabs=[...target.querySelectorAll('[data-tournament-tab]')],panels=[...target.querySelectorAll('[data-tournament-panel]')];
+  tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active))});panels.forEach(panel=>panel.hidden=panel.dataset.tournamentPanel!==tab.dataset.tournamentTab)}));
+  return;
+ }
  const list=DATA.matches.filter(m=>m.season===season);
  const matchCards=list.length?`<div class="match-grid archive-match-grid">${list.map(m=>{const [h,a]=m.score.split(":");const home=m.home.includes("Трубичино"),win=home?+h>+a:+a>+h,draw=+h===+a,series=draw?shootoutInfo(m):null;const outcome=series?series.label:draw?"НИЧЬЯ":win?"ПОБЕДА АФК «ТРУБИЧИНО»":"ПОРАЖЕНИЕ";const dot=series?(series.clubWon?"shootout-win-dot":"shootout-loss-dot"):draw?"draw-dot":win?"win-dot":"loss-dot";return `<a class="match-card archive-match-card" href="${matchHref(m)}"><div class="match-meta"><span>${esc(label(m.season))} · ${esc(m.round)}</span><span>${esc(m.date)}${m.year?", "+m.year:""}</span></div><div class="score-row"><div class="team-side">${teamBadge(m.home)}<strong>${esc(m.home)}</strong></div><div class="score-wrap"><div class="score"><b>${esc(h)}</b><i>:</i><b>${esc(a)}</b></div>${series?`<small class="shootout-score">${esc(series.score)} (${series.type})</small>`:""}</div><div class="team-side opponent">${teamBadge(m.away)}<strong>${esc(m.away)}</strong></div></div><div class="match-footer"><span class="${dot}"></span>${outcome} <span class="match-number">${esc(m.time)}</span></div></a>`}).join("")}</div>`:'<div class="season-archive-empty"><p>Матчи этого сезона не найдены.</p></div>';
  target.innerHTML=`<div class="tournament-tabs" role="tablist" aria-label="Разделы сезона"><button type="button" class="tournament-tab active" role="tab" aria-selected="true" data-tournament-tab="matches">Матчи</button><button type="button" class="tournament-tab" role="tab" aria-selected="false" data-tournament-tab="table">Таблица</button><button type="button" class="tournament-tab" role="tab" aria-selected="false" data-tournament-tab="bracket">Сетка</button></div><div class="tournament-panel" role="tabpanel" data-tournament-panel="matches">${matchCards}</div><div class="tournament-panel" role="tabpanel" data-tournament-panel="table" hidden>${renderStandings(season)}</div><div class="tournament-panel" role="tabpanel" data-tournament-panel="bracket" hidden>${renderBracket(season)}</div>`;
@@ -333,7 +352,7 @@ function playerNumberForSeason(name,season){
 function renderMatchPage(){
  const target=document.getElementById("matchDetail");if(!target)return;const id=new URLSearchParams(location.search).get("id"),m=DATA.matches.find(x=>x.id===id)||(DATA.vnMatches||[]).find(x=>x.id===id);
  if(!m){target.innerHTML='<div class="season-archive-empty"><h2>Матч не найден</h2><a href="matches.html">Вернуться к матчам</a></div>';return}
- if(m.upcoming){const stadium=stadiumForSeason(m.season,m);target.innerHTML=`<div class="match-detail-top"><a class="arrow-link" href="matches.html?season=${m.season}">← К архиву матчей</a><span>${esc(label(m.season))} · ${esc(m.round)}</span></div><div class="match-detail-score upcoming-detail-score" style="--stadium-image:${stadium.image?`url('${esc(stadium.image)}')`:'none'}'><p>${esc(m.date)}${m.year?", "+m.year:""} · ${esc(m.time)}</p><div class="match-stadium">${esc(stadium.name)}</div><div class="detail-score-line"><div class="detail-team detail-team-home">${teamBadge(m.home)}<strong>${esc(m.home)}</strong></div><div class="detail-score-value"><b>VS</b><small>СКОРО</small></div><div class="detail-team detail-team-away">${teamBadge(m.away)}<strong>${esc(m.away)}</strong></div></div><div class="upcoming-detail-note">Следующий матч чемпионата. Время готовиться к новому вызову!</div></div>`;return}
+ if(m.upcoming){const stadium=stadiumForSeason(m.season,m);const stadiumStyle=stadium.image?`--stadium-image:url(&quot;${esc(stadium.image)}&quot;)`:"--stadium-image:none";target.innerHTML=`<div class="match-detail-top"><a class="arrow-link" href="matches.html?season=${m.season}">← К архиву матчей</a><span>${esc(label(m.season))} · ${esc(m.round)}</span></div><div class="match-detail-score upcoming-detail-score stadium-unknown" style="${stadiumStyle}"><p>${esc(m.date)}${m.year?", "+m.year:""} · ${esc(m.time)}</p><div class="match-stadium">${esc(stadium.name)}</div><div class="detail-score-line"><div class="detail-team detail-team-home">${teamBadge(m.home)}<strong>${esc(m.home)}</strong></div><div class="detail-score-value"><b>VS</b><small>СКОРО</small></div><div class="detail-team detail-team-away">${teamBadge(m.away)}<strong>${esc(m.away)}</strong></div></div><div class="upcoming-detail-note">Следующий матч чемпионата. Время готовиться к новому вызову!</div></div>${m.videoUrl?`<a class="match-video-link" href="${esc(m.videoUrl)}" target="_blank" rel="noopener">▶ Посмотреть видеообзор</a>`:""}`;return}
  const [h,a]=m.score.split(":");
  const series=shootoutInfo(m);const ownGoals=Number(m.ownGoals||0);let visibleNote=m.note||"";if(ownGoals)visibleNote=visibleNote.replace(/Автоголы?[^.;]*(?:[.;]\\s*)?/ig,"");if(series)visibleNote=visibleNote.replace(/(?:послематчевая серия пенальти|буллиталити)[^.;]*(?:[.;]\\s*)?/ig,"");visibleNote=visibleNote.trim();
  const stadium=stadiumForSeason(m.season,m);
@@ -424,6 +443,30 @@ if (seasonTabs.length) {
     selectSeason(activeSeason);
 }
 
+
+function renderNextMatchHome(){
+ const target=document.getElementById("nextMatchHome");
+ if(!target)return;
+ const upcoming=[...(DATA.vnMatches||[]),...(DATA.matches||[])].filter(m=>m.upcoming);
+ if(!upcoming.length){target.remove();return;}
+ const monthIndex={"января":0,"февраля":1,"марта":2,"апреля":3,"мая":4,"июня":5,"июля":6,"августа":7,"сентября":8,"октября":9,"ноября":10,"декабря":11};
+ const dateOf=x=>{const match=(x.date||"").match(/^(\d{1,2})\s+([а-яё]+)/i);return match?new Date(Number(x.year)||new Date().getFullYear(),monthIndex[match[2].toLowerCase()]??0,Number(match[1])):new Date(8640000000000000);};
+ const m=upcoming.sort((a,b)=>dateOf(a)-dateOf(b))[0];
+ target.innerHTML=`<div class="container next-match-home-inner">
+  <div class="next-match-home-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> БЛИЖАЙШЕЕ СОБЫТИЕ</div><h2>Следующий <em>матч</em></h2></div><span class="next-match-round">${esc(label(m.season))} · ${esc(m.round||"")}</span></div>
+  <a class="next-match-home-card" href="${matchHref(m)}">
+   <div class="next-match-home-meta"><span class="next-match-kicker">СЛЕДУЮЩИЙ МАТЧ</span><span>${esc(m.date||"")}${m.year?", "+m.year:""} · ${esc(m.time||"")}</span></div>
+   <div class="next-match-home-teams">
+    <div class="next-match-home-team">${teamBadge(m.home)}<strong>${esc(m.home)}</strong></div>
+    <div class="next-match-home-vs">VS<small>СКОРО</small></div>
+    <div class="next-match-home-team">${teamBadge(m.away)}<strong>${esc(m.away)}</strong></div>
+   </div>
+   <div class="next-match-home-footer"><span>⌖ ${esc(m.stadiumName||"Место проведения уточняется")}</span><b>ПОДРОБНОСТИ МАТЧА ↗</b></div>
+  </a>
+ </div>`;
+}
+
+renderNextMatchHome();
 renderMatchPage();
 renderPlayerPage();
 renderStatisticsPage();
