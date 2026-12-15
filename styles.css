@@ -1651,3 +1651,38 @@ html,body{max-width:100%;overflow-x:hidden}.archive-match-card .opponent-crest i
     background: rgba(5, 15, 9, .08) !important;
     opacity: 1 !important;
 }
+
+/* Исправление смещения команд и счёта в карточках архива матчей */
+@media (max-width: 760px) {
+  .archive-match-card.has-stadium-bg .score-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-areas:
+      "home away"
+      "score score" !important;
+    align-items: center;
+    justify-items: center;
+    gap: 14px 8px;
+  }
+
+  .archive-match-card.has-stadium-bg .team-side:not(.opponent) {
+    grid-area: home;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .archive-match-card.has-stadium-bg .team-side.opponent {
+    grid-area: away;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .archive-match-card.has-stadium-bg .score {
+    grid-area: score;
+    justify-self: center;
+  }
+}
