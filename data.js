@@ -7,6 +7,7 @@ window.AFC_DATA = {
       "date": "11 ноября",
       "year": 2023,
       "time": "17:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/38",
       "home": "АФК «Трубичино»",
       "away": "ФК Сапфир",
       "score": "0:5",
@@ -22,6 +23,7 @@ window.AFC_DATA = {
       "date": "12 ноября",
       "year": 2023,
       "time": "14:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/39",
       "home": "АФК «Трубичино»",
       "away": "МФК Компакт",
       "score": "4:5",
@@ -60,6 +62,7 @@ window.AFC_DATA = {
       "year": 2023,
       "time": "18:00",
       "home": "ФК Титан",
+      "videoUrl": "https://t.me/AFC_Trubichino/42",
       "away": "АФК «Трубичино»",
       "score": "16:3",
       "goals": [
@@ -107,6 +110,7 @@ window.AFC_DATA = {
       "date": "19 ноября",
       "year": 2023,
       "time": "15:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/68",
       "home": "АФК «Трубичино»",
       "away": "ФК Волховский",
       "score": "6:5",
@@ -144,6 +148,7 @@ window.AFC_DATA = {
       "date": "14 апреля",
       "year": 2024,
       "time": "18:50",
+      "videoUrl": "https://t.me/AFC_Trubichino/226",
       "home": "MFC Night Knights",
       "away": "АФК «Трубичино»",
       "score": "13:4",
@@ -185,6 +190,7 @@ window.AFC_DATA = {
       "date": "21 апреля",
       "year": 2024,
       "time": "18:50",
+      "videoUrl": "https://t.me/AFC_Trubichino/244",
       "home": "АФК «Трубичино»",
       "away": "ФК «Компакт»",
       "score": "4:7",
@@ -218,6 +224,7 @@ window.AFC_DATA = {
       "date": "27 апреля",
       "year": 2024,
       "time": "18:50",
+      "videoUrl": "https://t.me/AFC_Trubichino/322",
       "home": "АФК «Трубичино»",
       "away": "ФК «Сапфир»",
       "score": "1:6",
@@ -243,6 +250,7 @@ window.AFC_DATA = {
       "date": "4 мая",
       "year": 2024,
       "time": "18:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/344",
       "home": "АФК «Трубичино»",
       "away": "ФК Банка",
       "score": "10:4",
@@ -301,6 +309,7 @@ window.AFC_DATA = {
       "date": "5 мая",
       "year": 2024,
       "time": "18:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/365",
       "home": "АФК «Трубичино»",
       "away": "МФК Компакт",
       "score": "3:7",
@@ -334,6 +343,7 @@ window.AFC_DATA = {
       "date": "28 сентября",
       "year": 2024,
       "time": "17:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/873",
       "home": "АФК «Трубичино»",
       "away": "MFC Night Knights",
       "score": "1:3",
@@ -359,6 +369,7 @@ window.AFC_DATA = {
       "date": "5 октября",
       "year": 2024,
       "time": "18:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/889",
       "home": "АФК «Трубичино»",
       "away": "FC Drive",
       "score": "7:4",
@@ -397,6 +408,7 @@ window.AFC_DATA = {
       "date": "6 октября",
       "year": 2024,
       "time": "16:30",
+      "videoUrl": "https://t.me/AFC_Trubichino/897",
       "home": "АФК «Трубичино»",
       "away": "ДТТ",
       "score": "4:5",
@@ -421,6 +433,7 @@ window.AFC_DATA = {
       "date": "13 октября",
       "year": 2024,
       "time": "15:30",
+      "videoUrl": "https://t.me/AFC_Trubichino/950",
       "home": "АФК «Трубичино»",
       "away": "ФК Волховский",
       "score": "3:3",
@@ -440,7 +453,7 @@ window.AFC_DATA = {
           "count": 1
         }
       ],
-      "note": "Автогол соперника. Послематчевая серия пенальти: 2:3; в статистику голов не включается",
+      "note": "Автогол соперника. Послематчевая серия пенальти: 2:3;",
       "ownGoals": 1,
       "shootout": [
         "Смирнов — гол",
@@ -457,6 +470,7 @@ window.AFC_DATA = {
       "date": "19 апреля",
       "year": 2025,
       "time": "17:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/1089",
       "home": "MFC Night Knights",
       "away": "АФК «Трубичино»",
       "score": "6:5",
@@ -558,7 +572,7 @@ window.AFC_DATA = {
           "count": 1
         }
       ],
-      "note": "Буллиталити: 0:2; в статистику голов не включается",
+      "note": "Буллиталити: 0:2;",
       "shootoutAttemptsPerTeam": 3,
       "shootout": [
         "Белецкий — промах (буллит)",
@@ -782,6 +796,7 @@ window.AFC_DATA = {
       "date": "4 апреля",
       "year": 2026,
       "time": "16:30",
+      "videoUrl": "https://t.me/AFC_Trubichino/1460",
       "home": "АФК «Трубичино»",
       "away": "MFC Night Knights",
       "score": "3:3",
@@ -801,7 +816,7 @@ window.AFC_DATA = {
           "count": 2
         }
       ],
-      "note": "Послематчевая серия пенальти: 1:3; в статистику голов не включается",
+      "note": "Послематчевая серия пенальти: 1:3;",
       "shootout": []
     },
     {
@@ -811,6 +826,7 @@ window.AFC_DATA = {
       "date": "5 апреля",
       "year": 2026,
       "time": "10:30",
+      "videoUrl": "https://t.me/AFC_Trubichino/1462",
       "home": "АФК «Трубичино»",
       "away": "МФК Компакт",
       "score": "7:2",
@@ -860,6 +876,7 @@ window.AFC_DATA = {
       "date": "5 апреля",
       "year": 2026,
       "time": "13:30",
+      "videoUrl": "https://t.me/AFC_Trubichino/1463",
       "home": "АФК «Трубичино»",
       "away": "ДТТ",
       "score": "9:3",
@@ -946,6 +963,7 @@ window.AFC_DATA = {
       "date": "12 апреля",
       "year": 2026,
       "time": "11:30",
+      "videoUrl": "https://t.me/AFC_Trubichino/1508",
       "home": "АФК «Трубичино»",
       "away": "ФК Щусева",
       "score": "4:4",
@@ -973,7 +991,7 @@ window.AFC_DATA = {
           "count": 1
         }
       ],
-      "note": "Буллиталити: победа 3:2; не включается в статистику голов",
+      "note": "Буллиталити: победа 3:2;",
       "shootout": [
         "Танков — гол",
         "Торопин — промах",
@@ -1078,6 +1096,7 @@ window.AFC_DATA = {
       "date": "3 октября",
       "year": 2026,
       "time": "15:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/1602",
       "home": "АФК «Трубичино»",
       "away": "MFC Арион",
       "score": "6:3",
@@ -1105,7 +1124,7 @@ window.AFC_DATA = {
           "count": 1
         }
       ],
-      "note": "Год в исходных данных не указан",
+      "note": "",
       "shootout": []
     },
     {
@@ -1115,6 +1134,7 @@ window.AFC_DATA = {
       "date": "4 октября",
       "year": 2026,
       "time": "10:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/1611",
       "home": "АФК «Трубичино»",
       "away": "ФК Коровникова",
       "score": "7:1",
@@ -1146,7 +1166,7 @@ window.AFC_DATA = {
           "count": 1
         }
       ],
-      "note": "Год в исходных данных не указан",
+      "note": "",
       "shootout": []
     },
     {
@@ -1187,7 +1207,7 @@ window.AFC_DATA = {
           "count": 1
         }
       ],
-      "note": "Автогол соперника. Год в исходных данных не указан",
+      "note": "Автогол соперника.",
       "ownGoals": 1,
       "shootout": []
     },
@@ -1198,6 +1218,7 @@ window.AFC_DATA = {
       "date": "10 октября",
       "year": 2026,
       "time": "15:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/1616",
       "home": "АФК «Трубичино»",
       "away": "MFC Night Knights",
       "score": "4:3",
@@ -1225,7 +1246,7 @@ window.AFC_DATA = {
           "count": 1
         }
       ],
-      "note": "Год в исходных данных не указан",
+      "note": "",
       "shootout": []
     },
     {
@@ -1235,6 +1256,7 @@ window.AFC_DATA = {
       "date": "11 октября",
       "year": 2026,
       "time": "10:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/1661",
       "home": "АФК «Трубичино»",
       "away": "ЛФК Норд",
       "score": "23:2",
@@ -1309,6 +1331,7 @@ window.AFC_DATA = {
       "date": "17 октября",
       "year": 2026,
       "time": "17:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/1695",
       "home": "АФК «Трубичино»",
       "away": "ФК Коровникова",
       "score": "6:3",
@@ -1340,7 +1363,7 @@ window.AFC_DATA = {
           "count": 1
         }
       ],
-      "note": "Автогол соперника. Год в исходных данных не указан",
+      "note": "Автогол соперника.",
       "ownGoals": 1,
       "shootout": []
     },
@@ -1351,6 +1374,7 @@ window.AFC_DATA = {
       "date": "18 октября",
       "year": 2026,
       "time": "13:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/1710?single",
       "home": "АФК «Трубичино»",
       "away": "МФК «Арион»",
       "score": "3:3",
@@ -1374,7 +1398,7 @@ window.AFC_DATA = {
           "count": 1
         }
       ],
-      "note": "Буллиталити: победа 3:2; в статистику голов не включается",
+      "note": "Буллиталити: победа 3:2;",
       "shootout": [
         "Романовский — гол (пенальти)",
         "Танков — промах (пенальти)",
@@ -2101,6 +2125,7 @@ window.AFC_DATA = {
       "date": "7 ноября",
       "year": 2026,
       "time": "20:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/1728",
       "home": "МФК Проектстрой",
       "away": "АФК «Трубичино»",
       "score": "5:7",
@@ -2183,6 +2208,7 @@ window.AFC_DATA = {
       "date": "21 ноября",
       "year": 2026,
       "time": "21:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/1746",
       "home": "АФК «Трубичино»",
       "away": "Атлет Х",
       "score": "21:1",
@@ -2290,6 +2316,7 @@ window.AFC_DATA = {
       "date": "5 декабря",
       "year": 2026,
       "time": "19:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/1773",
       "home": "АФК «Трубичино»",
       "away": "Волховский Original",
       "score": "3:19",
@@ -2343,6 +2370,7 @@ window.AFC_DATA = {
       "date": "12 декабря",
       "year": 2026,
       "time": "20:00",
+      "videoUrl": "https://t.me/AFC_Trubichino/1784",
       "home": "NEW TEAM",
       "away": "АФК «Трубичино»",
       "score": "2:3",
